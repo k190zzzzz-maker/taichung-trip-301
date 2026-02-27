@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>舌尖上的中台灣</title>
+    <style>
+        :root {
+            --p-7545C: #425563; 
+            --p-7544C: #8996A0; 
+            --p-7543C: #B4BCC2; 
+            --bg-color: #f4f6f7;
+            --white: #ffffff;
+            --yellow: #FFD700;
+            --accent-blue: #2c7da0; /* 質感藍色，用於重點標記 */
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--p-7545C);
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            box-sizing: border-box;
+        }
+
+        header {
+            width: 100%;
+            background: var(--p-7545C);
+            color: var(--white);
+            border-radius: 15px;
+            margin-bottom: 12px;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            box-sizing: border-box;
+        }
+
+        h1 {
+            margin: 0 0 10px 0;
+            font-size: 1.6rem;
+            letter-spacing: 2px;
+        }
+
+        .countdown {
+            font-size: 0.85rem;
+            color: var(--p-7543C);
+        }
+
+        .weather-bar {
+            width: 100%;
+            margin-bottom: 12px;
+            padding: 12px;
+            background: rgba(66, 85, 99, 0.08); 
+            border-radius: 10px;
+            text-align: center;
+            font-size: 0.95rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            color: var(--p-7545C);
+            font-weight: bold;
+            box-sizing: border-box;
+        }
+
+        .alert-card {
+            background-color: #fff3f3;
+            border-left: 5px solid #d9534f;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        details {
+            background: var(--white);
+            margin-bottom: 12px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        summary {
+            padding: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            list-style: none;
+            background: var(--p-7544C);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        summary::after { content: '▼'; font-size: 0.7rem; }
+        details[open] summary::after { content: '▲'; }
+        details[open] summary { background: var(--p-7545C); }
+
+        .content { 
+            padding: 15px; 
+            line-height: 1.6; 
+            font-size: 0.95rem;
+            letter-spacing: normal;
+        }
+        
+        ul { margin: 0; padding-left: 20px; }
+        li { margin-bottom: 5px; }
+
+        /* --- 修改重點標記為藍色 --- */
+        .train-no {
+            background: var(--accent-blue);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin: 0 4px;
+        }
+
+        .day-divider {
+            margin: 25px 0 12px;
+            padding: 8px;
+            background: var(--p-7543C);
+            color: var(--p-7545C);
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .dinner-option {
+            color: var(--yellow) !important;
+            font-weight: bold;
+        }
+
+        .store-item {
+            border-bottom: 1px solid #eee;
+            padding: 12px 0;
+        }
+        .store-item:last-child { border-bottom: none; }
+        
+        .store-name {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 3px;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>舌尖上的中台灣🍜</h1>
+        <div class="countdown" id="countdown">載入中...</div>
+    </header>
+
+    <div class="weather-bar">
+        <span id="date-today"></span>
+        <span id="current-city">台中</span>
+        <span id="weather-status">⏳ 天氣讀取中...</span>
+    </div>
+
+    <div class="alert-card">
+        📢 <b>提醒：</b><br>
+        因降雨機率80%，請記得隨身攜帶雨具。<br>
+        集合地點：南港車站🚉
+    </div>
+
+    <details>
+        <summary>🪪 證件</summary>
+        <div class="content">
+            <ul>
+                <li>身分證</li>
+                <li>健保卡</li>
+                <li>駕照</li>
+            </ul>
+        </div>
+    </details>
+
+    <details>
+        <summary>🪥 個人盥洗用品</summary>
+        <div class="content">
+            <ul>
+                <li>牙膏</li>
+                <li>牙刷</li>
+                <li>洗面乳</li>
+                <li>浴巾/毛巾</li>
+                <li>換洗衣物</li>
+            </ul>
+            📝 行李以簡便為主。
+        </div>
+    </details>
+
+    <details>
+        <summary>💊 藥品</summary>
+        <div class="content">
+            <ul>
+                <li>暈車藥</li>
+                <li>感冒藥</li>
+            </ul>
+        </div>
+    </details>
+
+    <details>
+        <summary>🚆 交通</summary>
+        <div class="content">
+            3/1早上搭乘7:22的<span class="train-no">區間快5405</span><br>
+            行駛時間：2小時40分
+        </div>
+    </details>
+
+    <details>
+        <summary>🏨 住宿資訊</summary>
+        <div class="content">
+            <b>地址：</b>逢甲路19巷16號5樓之23<br>
+            <b>Check in時間：</b>下午15:00入住<br>
+            <b>房費：</b>$336/人<br>
+            📝 不含早餐及停車位
+        </div>
+    </details>
+
+    <div class="day-divider">— 3/1行程 —</div>
+
+    <details>
+        <summary>第一站📍 嘟嘟房南京四街站</summary>
+        <div class="content">租車公司：Uride<br>地址：401臺中市東區南京四街</div>
+    </details>
+
+    <details>
+        <summary>第二站📍 審計新村</summary>
+        <div class="content">營業時間：11:00-19:00<br>地址：403臺中市西區民生路368巷4弄8號</div>
+    </details>
+
+    <details>
+        <summary>第三站📍 澄居燒肉-漢口店</summary>
+        <div class="content">營業時間：11:30-22:00<br>地址：404臺中市北區漢口路四段72-3號</div>
+    </details>
+
+    <details>
+        <summary>第四站📍 PlanB Studio韓式拍貼機</summary>
+        <div class="content">營業時間：10:00-00:30<br>地址：403臺中市西區英才路534號</div>
+    </details>
+
+    <details>
+        <summary>第五站📍 臉頰鼓鼓</summary>
+        <div class="content">營業時間：13:00-19:00<br>地址：403臺中市西區五權西六街96巷18號</div>
+    </details>
+
+    <details>
+        <summary>第六站📍 中非咖啡</summary>
+        <div class="content">營業時間：8:00-19:00<br>地址：403臺中市西區四維街46號</div>
+    </details>
+
+    <details>
+        <summary>第七站📍 住宿Check in</summary>
+        <div class="content">請參閱上方「住宿資訊」詳情。</div>
+    </details>
+
+    <details>
+        <summary>第八站📍 一中街 (必逛店家)</summary>
+        <div class="content">
+            <div class="store-item">
+                <span class="store-name">葉小妞淘美妝</span>
+                營業時間：15:00-23:00<br>地址：404臺中市北區太平路46巷1-2號
+            </div>
+            <div class="store-item">
+                <span class="store-name">Filter017 CREALIVE DEPT.</span>
+                營業時間：14:00-21:30<br>地址：40445臺中市北區三民路三段201巷10號
+            </div>
+            <div class="store-item">
+                <span class="store-name">乙賞玩具店</span>
+                營業時間：13:00-23:00<br>地址：404臺中市北區錦新街35-3號
+            </div>
+            <div class="store-item">
+                <span class="store-name">MOOS</span>
+                營業時間：13:30-22:00<br>地址：404臺中市北區太平路75巷32號
+            </div>
+            <div class="store-item">
+                <span class="store-name">ECHO</span>
+                營業時間：14:00-22:00<br>地址：404臺中市北區一中街219巷6號
+            </div>
+            <div class="store-item">
+                <span class="store-name">MMB</span>
+                營業時間：14:00-21:00<br>地址：404臺中市北區一中街160號-16號1樓
+            </div>
+        </div>
+    </details>
+
+    <details>
+        <summary>第九站📍 <span class="dinner-option">✨ 晚餐二擇一 ✨</span></summary>
+        <div class="content">
+            <b>牛老總涮牛肉五權店</b><br>
+            營業時間：11:00-14:00、16:30-23:00<br>
+            地址：403臺中市西區五權路1-130號<br><br>
+            <b>大慶夜市</b><br>
+            營業時間：17:00-00:00<br>
+            地址：402臺中市南區建國南路一段208號
+        </div>
+    </details>
+
+    <div class="day-divider">— 3/2行程 —</div>
+
+    <div class="alert-card">
+        📢 <b>提醒：</b><br>
+        飯店11:00前要退房。
+    </div>
+
+    <details>
+        <summary>第一站📍 勤美誠品綠園道</summary>
+        <div class="content">營業時間：11:00-22:00<br>地址：403臺中市西區公益路68號</div>
+    </details>
+
+    <details>
+        <summary>第二站📍 輕井澤公益店</summary>
+        <div class="content">營業時間：11:00-2:00<br>地址：403臺中市西區公益路276號</div>
+    </details>
+
+    <details>
+        <summary>第三站📍 宮原眼科</summary>
+        <div class="content">營業時間：10:00-21:00<br>地址：400臺中市中區中山路20號</div>
+    </details>
+</div>
+
+<script>
+    const now = new Date();
+    document.getElementById('date-today').innerText = (now.getMonth() + 1) + '/' + now.getDate();
+
+    async function getWeather() {
+        try {
+            const response = await fetch('https://api.open-meteo.com/v1/forecast?latitude=24.1469&longitude=120.6839&current_weather=true');
+            const data = await response.json();
+            const temp = Math.round(data.current_weather.temperature);
+            const code = data.current_weather.weathercode;
+            
+            let emoji = "☀️";
+            if (code >= 1 && code <= 3) emoji = "⛅";
+            if (code >= 45 && code <= 48) emoji = "🌫️";
+            if (code >= 51 && code <= 67) emoji = "🌧️";
+            if (code >= 95) emoji = "⛈️";
+
+            document.getElementById('weather-status').innerText = `${emoji} ${temp}°C`;
+        } catch (e) {
+            document.getElementById('weather-status').innerText = "🌧️ 降雨機率 80%";
+        }
+    }
+    getWeather();
+
+    function updateCountdown() {
+        const target = new Date('2026/03/01 07:22:00').getTime();
+        const cu
